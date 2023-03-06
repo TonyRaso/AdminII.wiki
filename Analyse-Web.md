@@ -9,63 +9,23 @@ On devra donc pouvoir héberger 3 sites dont certains qui auront besoin d'un acc
 
 
 
+## 4.Choix des solutions logicielles
+Apache est un service web gratuit très populaire, de nombreux site sont réalisé car il s'est imposé comme le plus populaire depuis sa création en 1995.
+De ce fait de nombreux exemples/tutos et documentations sont disponible.
 
+Nginx est de plus en plus populaire, en 2019 il est même passé devant Apache en terme de popularité. Il est considéré comme un des plus performants 
+
+Microsoft
 
 Tableau ex : 
-Titre| Titre| Titre | Titre| Titre| Titre| Titre
+Technologie | Titre| Titre | Titre| Titre| Titre| Titre
 -- | -- | -- | -- | -- | -- | --
-lorem| lorem| U  |   |  |   |  
-lorem| lorem|   |   |  |   |  
-loremIIS | lorem|  |   | a | a | a
+Apache | lorem| U  |   |  |   |  
+Nginx | lorem|   |   |  |   |  
+Microsoft IIS| lorem|  |   | a | a | a
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Bibliogrpahie
+https://fr.wikipedia.org/wiki/Serveur_web
+https://fr.wikipedia.org/wiki/Apache_HTTP_Server
+https://fr.wikipedia.org/wiki/NGINX
+https://www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/#:~:text=The%20main%20difference%20between%20NGINX,to%20have%20generally%20better%20performance.
