@@ -23,6 +23,7 @@ Microsoft IIS est un service proposé par Microsoft, il est moins répandu que A
 Compte tenu du cadre du projet décris dans le cahier des charges, nous avons choisis d'utiliser Apache. 
 Les plus grands avantages étant sa prise en main plus facile, de plus que nous avons déjà un peu d'expérience avec cet outil, sa grande documentation et sa disponibilité sur Ubuntu en plus de son intégration de module gérant le PHP.
 
+[Schéma du réseau](https://github.com/TonyRaso/AdminII/files/10910298/Star.Network.Template.pdf)
 
 ## Bibliographie
 * https://fr.wikipedia.org/wiki/Serveur_web
