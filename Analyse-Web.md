@@ -29,6 +29,6 @@ Les plus grands avantages étant sa prise en main plus facile, de plus que nous 
 * https://fr.wikipedia.org/wiki/Serveur_web
 * https://fr.wikipedia.org/wiki/Apache_HTTP_Server
 * https://fr.wikipedia.org/wiki/NGINX
-* https://www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/#:~:text=The%20main%20difference%20between%20NGINX,to%20have%20generally%20better%20performance
+* www.hostinger.com/tutorials/nginx-vs-apache-what-to-use/
 * https://fr.wikipedia.org/wiki/Internet_Information_Services
 * https://www.upguard.com/blog/iis-apache
