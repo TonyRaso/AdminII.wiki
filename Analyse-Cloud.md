@@ -11,11 +11,29 @@ Ensuite, afin de mettre en place une connexion sécurisée aux services, il sera
 1.  Une zone DMZ, qui sera la zone dite Publique étant donné que celle-ci sera accessible par les clients depuis l'extérieur tout autant que par les employés. Pour sécuriser la DMZ un minimum, un pare-feu sera mis en place et on donnera à la zone une adresse IP Publique.
 2.  Une zone interne, qui sera seulement accessible par les employés. Pour faire croire à la zone que l'employé est connecté dans le même réseau, il faudra établir un VPN (Virtual Private Network). Ce VPN sera une route sécurisée de n'importe quel réseau, vers le réseau dit interne.
 
-## 3.Identification des choix architecturaux à poser
+## 3. Identification des choix architecturaux
 
+Pour notre projet, deux des principales architectures peuvent nous intéresser.
+* PaaS - Platform as a Service : Le fournisseur de services Cloud donne les réseaux, les serveurs et le stockage. Il ne restera plus qu'à monter les images Docker sur le Cloud.
+* IaaS - Infrastructure as a Service : Pas besoin d'acheter des serveurs, des réseaux ou du stockage de part l'infrastructure nécessaire. Une simple installation de machine virtuelle avec l'installation des services Docker devrons être fait. Suivi de la configuration de la zone interne et DMZ.  
+
+## 4. Choix de l'hébergeur Cloud et justification
 Plusieurs alternatives sont possibles : 
 
-Les services d'hébergement cloud les plus connus sont AWS, Azure; Heroku.
-Chacun présente ses avantages et inconvénients, cependant avec les services offerts par GitHub Student, il est possible d’obtenir un version de test pour étudiant de plusieurs de ces services, comme Azure.  En plus d’être gratuit pour nous, cela nous permet de garder un choix professionnel avec plus de documentation et d’aide qu’un service gratuit.
+Les services d'hébergement cloud les plus connus sont AWS, Azure, Heroku.
+Chacun présente ses avantages et inconvénients, cependant avec les services offerts par GitHub Student, il est possible d’obtenir une version de test pour étudiant de plusieurs de ces services, comme Azure.  
+En plus d’être gratuit pour nous, cela nous permet de garder un choix professionnel avec plus de documentation et d’aide qu’un service gratuit.  
+  
+Azure est un service de Microsoft et il est noté comme le deuxième plus grand hébergeur Cloud au monde. Comme dit précédemment, il profite d'une documentation très riche et il est également partenaire au Pack Student de GitHub.  
+Microsoft Azure est un service qui sera très utile dans la gestion de containeurs Docker. Il implémente une interface de monitoring "Azure Monitor" qui permet une gestion plus facile de notre installation et ce à n'importe quel moment. De part son expérience, Microsoft fournit également une très bonne sécurité dans ses services. Il contient aussi certaines fonctionnalités intéressantes comme l'auto-nettoyage et guérison pour les containeurs inutilisés et insalubres.  
+  
+Point également important mentionné dans le CdC, Azure est excellent et donne une haute importante dans le développement durable et énergies vertes. Pour exemple, Azure certifie le "Zéro déchet" d'ici 2030 et 100% d'énergies renouvelables d'ici 2025. Autre point sympa, leur "Aquapositif" qui certifie qu'ils reconstituerons plus d'eau qu'ils n'en consommerons d'ici 2030.
 
+## Bibliographie
+[Durabilité Azure](https://azure.microsoft.com/fr-fr/explore/global-infrastructure/sustainability/#environmental-impact)  
+[8 meilleures plates-formes Docker](https://geekflare.com/fr/docker-hosting-platforms/)  
+[Qu'est-ce que l'architecture Cloud ?](https://www.vmware.com/fr/topics/glossary/content/cloud-architecture.html)
 
+***
+Devos Bryan - 2TL1-4
+***
