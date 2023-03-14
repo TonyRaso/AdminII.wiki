@@ -26,10 +26,13 @@ Microsoft IIS est un service proposé par Microsoft, il est moins répandu que A
 ### Comparatifs des logiciels
 
 
-Solution | Configuration | Utilisation des ressources | Sécurité | Virtual Hosting | Prix | Performance | Documentation
--- | -- | -- | -- | -- | -- | -- | --
-Apache | une syntaxe de configuration plus complexe et verbeuse, ce qui peut le rendre plus difficile à configurer et à maintenir | Apache peut consommer plus de ressources système, en particulier lorsqu'il gère un grand nombre de demandes simultanées | Robuste, mais est configuré pour être plus flexible et peut nécessiter une configuration supplémentaire pour renforcer la sécurité | est souvent considéré comme plus convivial pour les débutants | Gratuit | *Statique : Lent *Dynamique : Rapide | Très complète avec plein d'exemples
-NGINX | une syntaxe de configuration plus simple et plus rationalisée, ce qui le rend plus facile à configurer et à dépanner. | NGINX a une empreinte mémoire plus petite et peut gérer plus de connexions simultanées avec moins de ressources. | Robuste, souvent préféré dans les environnements hautement sécurisés en raison de sa surface d'attaque plus petite et de sa configuration par défaut plus sécurisée | considéré comme plus efficace et plus sécurisé pour le virtual hosting en raison de son architecture basée sur les événements et de sa configuration flexible | Gratuit | **Léger et très rapide | Complète
+Solution | Prix | Performance | Documentation | Système d'exploitation
+-- | -- | -- | -- | --
+Apache | Gratuit | | Bonne documentation | Linux 
+
+NGINX | Gratuit | | Bonne documentation | Linux 
+
+Microsoft IIS | Gratuit | | | Uniquement Windows
 
 ### Choix du logiciel
 Compte tenu du cadre du projet décris dans le cahier des charges, nous avons choisis d'utiliser Apache. 
