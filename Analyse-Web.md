@@ -28,17 +28,22 @@ Microsoft IIS est un service proposé par Microsoft, il est moins répandu que A
 
 Solution | Prix | Performance | Documentation | Système d'exploitation
 -- | -- | -- | -- | --
-Apache | Gratuit | | Bonne documentation | Linux 
+Apache | Gratuit | Mauvaise performance en statique¹, meilleur en dynamique² | Bonne documentation | Linux et Windows
+NGINX | Gratuit | Très bonne performance¹² | Bonne documentation | Linux et Windows
+Microsoft IIS | Gratuit | Performances moyenne³| documentation officielle par Microsoft| Uniquement Windows
 
-NGINX | Gratuit | | Bonne documentation | Linux 
+1[Benchmark Apache et Nginx](https://www.rootusers.com/linux-web-server-performance-benchmark-2016-results/)
 
-Microsoft IIS | Gratuit | | | Uniquement Windows
+2[Benchmark IIS](https://www.rootusers.com/windows-iis-speed-test-benchmark-2017-results/)
+
+3[Analyse entre Apache et Nginx](https://hackr.io/blog/nginx-vs-apache#:~:text=2.-,Performance,-Apache%20vs%20NGINX)
 
 ### Choix du logiciel
 Compte tenu du cadre du projet décris dans le cahier des charges, nous avons choisis d'utiliser Apache. 
 Les plus grands avantages étant sa prise en main plus facile, de plus que nous avons déjà un peu d'expérience avec cet outil, sa grande documentation et sa disponibilité sur Ubuntu en plus de son intégration de module gérant le PHP.
 
 [Schéma du réseau](https://github.com/TonyRaso/AdminII/files/10910298/Star.Network.Template.pdf)
+
 
 ## Bibliographie
 * [1] Wikipédia, [Serveur web](https://fr.wikipedia.org/wiki/Serveur_web) , mis à jour le 12/02/2023,  consulté le 14/03/23 
