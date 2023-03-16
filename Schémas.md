@@ -1,11 +1,5 @@
 
-<details>
-<summary>Schema web</summary>
-<br>
-<img src=![Admin](https://user-images.githubusercontent.com/107679535/225030757-5f2cf13d-e54f-42cb-8712-38ae236f84bc.png)>
-</details>
-
-![Admin](https://user-images.githubusercontent.com/107679535/225030919-171acd2d-56b1-48b2-83a8-f2b9166bd8d8.png)
+![image](https://user-images.githubusercontent.com/107679535/225643853-f1834e06-8249-480e-9264-88000170e07c.png)
 
 ## Le réseaux est divisé en 3 zones:
 -La DMZ : zone séparée du reste parce que internet doit y avoir accès. Il faut donc le mettre accèsible au public mais pas en lien direct pour des raisons de sécurité tout en gardant un accès à la DB.
