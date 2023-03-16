@@ -32,11 +32,19 @@ Apache | Gratuit | Mauvaise performance en statique¹, meilleur en dynamique² |
 NGINX | Gratuit | Très bonne performance¹² | Bonne documentation | Linux et Windows
 Microsoft IIS | Gratuit | Performances moyenne³| documentation officielle par Microsoft| Uniquement Windows
 
-1[Benchmark Apache et Nginx](https://www.rootusers.com/linux-web-server-performance-benchmark-2016-results/)
+Pour comparer les différentes solution, nous nous sommes basé sur trois critères principaux : 
+### Le Prix
+C'est un critère qui est très important à prendre en compte, puisque les licences payantes peuvent rajouter des problème de budget pour le client.
 
-2[Benchmark IIS](https://www.rootusers.com/windows-iis-speed-test-benchmark-2017-results/)
+### La performance
+Cela tombe sous le sens, quand on met un site en ligne, on ne veut pas qu'il soit lent. Cependant bien que certaines solutions apportent une performance nettement supérieur à d'autre sur les benchmarks, dans notre cas les site web ne seront pas de taille suffisamment importante pour impacter la performance. C'est pourquoi ce critère n'est pas éliminatoire. 
 
-3[Analyse entre Apache et Nginx](https://hackr.io/blog/nginx-vs-apache#:~:text=2.-,Performance,-Apache%20vs%20NGINX)
+
+1.[Benchmark Apache et Nginx](https://www.rootusers.com/linux-web-server-performance-benchmark-2016-results/)
+
+2.[Benchmark IIS](https://www.rootusers.com/windows-iis-speed-test-benchmark-2017-results/)
+
+3.[Analyse entre Apache et Nginx](https://hackr.io/blog/nginx-vs-apache#:~:text=2.-,Performance,-Apache%20vs%20NGINX)
 
 ### Choix du logiciel
 Compte tenu du cadre du projet décris dans le cahier des charges, nous avons choisis d'utiliser Apache. 
