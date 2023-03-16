@@ -16,20 +16,13 @@ Alors que le site statique sera simplement implémenté avec du HTML/CSS.
 
 ## 3.Choix des solutions logicielles
 ### Présentation des logiciels
-Apache est un service web gratuit très populaire, de nombreux site sont réalisé car il s'est imposé comme le plus populaire[1] depuis sa création en 1995.
-De ce fait de nombreux exemples/tutos et documentations sont disponible.
+* Apache est un service web gratuit très populaire, de nombreux site sont réalisé car il s'est imposé comme le plus populaire[1] depuis sa création en 1995. De ce fait de nombreux exemples/tutos et documentations sont disponible.
 
-Nginx est de plus en plus populaire[3], en 2019 il est même passé devant Apache en terme de popularité. Il est considéré comme un des plus performants grâce à la gestion de ses appels systèmes
+* Nginx est de plus en plus populaire[3], en 2019 il est même passé devant Apache en terme de popularité. Il est considéré comme un des plus performants¹.
 
-Microsoft IIS est un service proposé par Microsoft, il est moins répandu que Apache ou Nginx. Il est tout aussi performant² que ses concurrents mais contrairement à eux, son développement n'est pas open source et son utilisation est limité à Windows[6].
+* Microsoft IIS est un service proposé par Microsoft, il est moins répandu que Apache ou Nginx. Il est tout aussi performant² que ses concurrents mais contrairement à eux, son développement n'est pas open source et son utilisation est limité à Windows[6].
 
 ### Comparatifs des logiciels
-
-Solution | Prix | Performance | Documentation | Système d'exploitation
--- | -- | -- | -- | --
-Apache | Gratuit | Mauvaise performance en statique¹, meilleur en dynamique² | Bonne documentation | Linux et Windows
-NGINX | Gratuit | Très bonne performance¹² | Bonne documentation | Linux et Windows
-Microsoft IIS | Gratuit | Performances moyenne³| documentation officielle par Microsoft| Uniquement Windows
 
 Pour comparer les différentes solution, nous nous sommes basé sur trois critères principaux : 
 ### Le Prix
@@ -41,13 +34,25 @@ Cela tombe sous le sens, quand on met un site en ligne, on ne veut pas qu'il soi
 ### Système d'exploitation
 Ce critère est primordial. Car un service qui ne tournerait pas sur un système d'exploitation précis rendrait le choix de serveurs plus compliqué.  
 
-### Choix du logiciel
+Solution | Prix | Performance | Documentation | Système d'exploitation
+-- | -- | -- | -- | --
+Apache | Gratuit | Mauvaise performance en statique¹, meilleur en dynamique² | Bonne documentation | Linux et Windows
+NGINX | Gratuit | Très bonne performance¹² | Bonne documentation | Linux et Windows
+Microsoft IIS | Gratuit | Performances moyenne³| documentation officielle par Microsoft| Uniquement Windows
 
-Après la comparaison des logiciels, nous pouvons éliminer Microsoft IIS car il n'est pas utilisable sous linux.
+### Arguments supplémentaires
+* Apache et sa prise en charges de nombreux modules dont celui de PHP est dans ce projet un atout majeur car l'utilisation de PHP est imposée.
 
-Il reste à départager Apache et Nginx. D'un point de vu professionnel Nginx serait la meilleur solution car il est tout aussi complet que Apache mais est plus performant¹. 
+* Nginx permet de gérer les requêtes bien plus rapidement que ses concurrents ce qui est un atout majeur dans une grande entreprise qui s'attend à de nombreuses visites. 
 
-Cependant dans notre cadre de projet d'étudiant, nous allons utilisé Apache car ses modules pour gérer le php en plus de l'expérience des membres du groupe sont des avantages clairs dans notre projet.
+## 4.Choix du logiciel
+
+Après la comparaison des logiciels, nous pouvons éliminer Microsoft IIS car il n'est pas utilisable sous linux mais uniquement sous Windows.
+
+Il reste à départager Apache et Nginx. D'un point de vu professionnel Nginx serait la meilleur solution car il est tout aussi complet que Apache mais peut gérer de nombreuses requêtes en même temps et de manière plus efficace[4], plus l'entreprise est importante plus la question de la performance sera importante. 
+
+Cependant dans notre cadre de projet d'étudiant, nous allons utilisé Apache car ses modules pour gérer le 
+PHP en plus de l'expérience des membres du groupe sont des avantages de plus grandes valeur dans le cade de notre projet. De plus que dans notre projet, nous n'allons pas devoir gérer de nombreuses requêtes, ce qui réduit l'impact de l'avantage principal de Nginx.
 
 ## Bibliographie
 * [1] Wikipédia, [Serveur web](https://fr.wikipedia.org/wiki/Serveur_web) , mis à jour le 12/02/2023,  consulté le 14/03/23 
