@@ -41,7 +41,7 @@ NGINX | Gratuit | Très bonne performance¹² | Bonne documentation | Linux et W
 Microsoft IIS | Gratuit | Performances moyenne³| documentation officielle par Microsoft| Uniquement Windows
 
 ### Arguments supplémentaires
-* Apache et sa prise en charges de nombreux modules dont celui de PHP est dans ce projet un atout majeur car l'utilisation de PHP est imposée.
+* Apache et sa prise en charges de nombreux modules dont celui de PHP est dans ce projet un atout majeur car il rend l'implémentation de PHP plus simple, de plus l'utilisation de PHP est imposée.
 
 * Nginx permet de gérer les requêtes bien plus rapidement que ses concurrents ce qui est un atout majeur dans une grande entreprise qui s'attend à de nombreuses visites. 
 
