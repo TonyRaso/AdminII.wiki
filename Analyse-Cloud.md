@@ -2,7 +2,9 @@
 ## 1. Fonctionnalités demandées dans le cahier des charges
 
 - Délocalisation des services dans le Cloud.
-- Accès sécurisé aux services
+- Accès sécurisé aux services. 
+
+L'accès sécurisé est particulièrement important dans le sens où tout le monde ne doit pas avoir accès aux services de l'entreprise. Etant donné que les services seront délocalisés sur un Cloud ils seront donc hébergés à distance, ce qui veut dire que l'accès à ceux-ci peut très vite être mal géré. Une solution d'accès via un VPN sera alors envisagé. 
 
 ## 2. Identification des besoins techniques
 
