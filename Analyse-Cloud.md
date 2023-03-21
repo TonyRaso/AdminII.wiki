@@ -13,6 +13,7 @@ Ensuite, afin de mettre en place une connexion sécurisée aux services, il sera
 1.  Une zone DMZ, qui sera la zone dite Publique étant donné que celle-ci sera accessible par les clients depuis l'extérieur tout autant que par les employés. Pour sécuriser la DMZ un minimum, un pare-feu sera mis en place et on donnera à la zone une adresse IP Publique (172.16.0.0). Cette DMZ contiendra le serveur Web(.1), le Mail(.2) et le SOA publique(.3).
 2.  Une zone interne, qui sera seulement accessible par les employés. Pour faire croire à la zone que l'employé est connecté dans le même réseau, il faudra établir un VPN (Virtual Private Network). Ce VPN sera une route sécurisée de n'importe quel réseau, vers le réseau dit interne. Cette zone aura une adresse (172.16.1.0). Celle-ci contiendra le SOA(.1), l'intranet(.2) et le Résolveur(.3).  
 3.  Une troisième zone sera celle qui reprendra les "bureaux" et les différents appareils qui s'y trouvent, les appareils users en gros. L'adresse de cette zone est (172.16.4.0).  
+  
 Chacune de ces zones seront protégées par un pare-feu. Et la DB quant à elle sera individuelle et sera aussi protégée par un pare-feu. Elle aura l'adresse (172.16.3.1).
 
 ## 3. Identification des choix architecturaux
