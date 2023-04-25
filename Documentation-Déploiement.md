@@ -28,3 +28,13 @@ Dans le Dockerfile, nous retrouvons les différentes commandes qui seront exécu
 ![image](https://user-images.githubusercontent.com/117582919/234253395-75394afa-cc9c-4829-a09d-36b6795796df.png)
 
 Nous pouvons apercevoir le fichier de configuration named.conf qui est copié et l'exposition des ports 53 en TCP et UDP. La commande "named -g" permettra l'execution du Resolver.
+Le fichier de configuration contient quant à lui les zones dont il a besoin pour le bon fonctionnement de celui-ci.
+
+## Deploiement SOA
+
+La création du container pour le SOA se fait également à l'aide d'un Dockerfile qui reprendra toutes les commandes à exécuter pour la mise en place du SOA (Détails dans l'image ci-dessous).
+
+![image](https://user-images.githubusercontent.com/117582919/234308221-ff060ca6-105b-45e5-abc6-4321716a9dbd.png)
+
+Comme pour le Resolver, le SOA a aussi besoin d'un fichier de configuration (named.conf) qui reprendra les différentes zones utiles au bon fonctionnement de celui-ci.
+Le SOA aura également besoin d'un fichier woodytoys.lab qui va donner les différents RR (Resource Records). Grâce à celle-ci, le SOA va pouvoir reconnaître  
