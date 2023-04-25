@@ -10,3 +10,7 @@ Dans ce docker-compose, nous retrouvons les différents services avec le chemin 
 Voici un exemple de configuration d'un service dans le docker-compose : 
 
 ![image](https://user-images.githubusercontent.com/117582919/234248996-453950a0-0626-4567-a0b1-c8bd470037ad.png)
+
+Le réseau WoodyToys quant à lui, est créé dans le bas du docker-compose et est représenté comme ci-dessous:
+
+![image](https://user-images.githubusercontent.com/117582919/234250102-15969b8d-76a3-4bec-bbca-9ecb4c72345d.png)
