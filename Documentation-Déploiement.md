@@ -37,4 +37,11 @@ La création du container pour le SOA se fait également à l'aide d'un Dockerfi
 ![image](https://user-images.githubusercontent.com/117582919/234308221-ff060ca6-105b-45e5-abc6-4321716a9dbd.png)
 
 Comme pour le Resolver, le SOA a aussi besoin d'un fichier de configuration (named.conf) qui reprendra les différentes zones utiles au bon fonctionnement de celui-ci.
-Le SOA aura également besoin d'un fichier woodytoys.lab qui va donner les différents RR (Resource Records). Grâce à celle-ci, le SOA va pouvoir reconnaître  
+Le SOA aura également besoin d'un fichier woodytoys.lab qui va donner les différents RR (Resource Records). Grâce à celle-ci, le SOA va pouvoir reconnaître un nom par rapport à une adresse donnée et reconnaître l'existence d'un service mail (grâce au MX).
+
+![image](https://user-images.githubusercontent.com/117582919/234875401-d6748e7b-c70e-4e41-ab2b-7366983d7d7f.png)
+
+Et un fichier woodytoys.lab.reverse qui aura le même rôle mais en "reverse" puisqu'il va pouvoir reconnaître une adresse par rapport à un nom donné (ex: mail.woodytoys.lab).
+
+![image](https://user-images.githubusercontent.com/117582919/234875491-dc201457-4243-4e25-ae31-f589dbef67d5.png)
+
