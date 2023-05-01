@@ -72,4 +72,27 @@ Les étapes sont relativement simples puisque nous n'avons qu'à lancer une base
 
 Dans ce fichier ce trouve la création de la table "employee" avec un id, un nom, un prénom et un email dans la DB "test". Nous insérons alors différentes données représentant des employés dans la base de donnée.
 
+# Utilisation et TS
 
+## Ajouter un élément dans le réseau
+
+Nous prendrons ici l'ajout d'un deuxième employé pour cet exemple. (Cet exemple sera fait via VSCode, mais les manipulations sont parfaitement faisables via un terminal de commande).
+
+1. Créer un nouveau dossier d'employé et y ajouter un Dockerfile et un resolv.conf.
+
+![image](https://user-images.githubusercontent.com/117582919/235475934-9a0759c0-5630-43d1-8680-5d4e22f06e56.png)
+
+2. Editer ces deux fichiers pour y écrire les différentes commandes à exécuter lors du lancement du container du nouvel employé.
+
+![image](https://user-images.githubusercontent.com/117582919/235476353-a5ff66cb-a35e-40d7-9224-2ab34bba2139.png)
+
+En spécifiant dans le resolv.conf l'adresse du Resolver qui sera attribué à ce nouvel employé.
+
+![image](https://user-images.githubusercontent.com/117582919/235476463-312eec5e-6830-40b9-b3fc-a217f8ad54a9.png)
+
+3. Parcourir le docker-compose.yml et y ajouter le nouvel employé.
+
+![image](https://user-images.githubusercontent.com/117582919/235477300-0a8bc6a8-a504-40c1-a565-558efe3d57f1.png)
+
+Il ne faut évidement pas oublier de spécifier son adresse IPv4 dans le réseau ainsi que le réseau auquel il va appartenir.
+Une fois que tout ceci est fait, il faudra relancer le docker-compose afin de créer ce nouveau container et le tour est joué!
