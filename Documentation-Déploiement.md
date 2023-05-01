@@ -45,3 +45,31 @@ Et un fichier woodytoys.lab.reverse qui aura le même rôle mais en "reverse" pu
 
 ![image](https://user-images.githubusercontent.com/117582919/234875491-dc201457-4243-4e25-ae31-f589dbef67d5.png)
 
+## Déploiement Web
+
+![image](https://user-images.githubusercontent.com/117582919/235456440-46e8dad6-3c33-4a0f-b94d-d7618296d0af.png)
+
+Le Dockerfile du Web sera un peu différent des autres puisqu'il va se baser sur une image Apache. Il y aura également des commandes qui seront exécutées afin de mettre à jour certains packages de cet OS et d'autres commandes qui vont installer certains packages qui seront utiles pour le web. Exemple avec l'extension PHP nécessaire à la connexion à notre DB MariaDB.
+Nous irons aussi copier les différents fichiers et les placer au bon endroit dans notre conteneur Web.
+
+![image](https://user-images.githubusercontent.com/117582919/235457933-35396e70-58d1-459d-aa6e-9ea97bd5e930.png)
+
+Nous aurons donc une simple page HTML, tout ce qu'il y a de plus basique, ainsi qu'un PHP. 
+
+![image](https://user-images.githubusercontent.com/117582919/235458167-0357fd30-c9c2-4a09-8de4-a038ce9c29f0.png)
+
+Dans le PHP, nous avons la communication avec la DB à l'aide de l'ip de celle-ci, et les différents identifiants de connexion. Une fois la connexion à la DB établie, nous faisons une requête SQL. Dans ce cas-ci, nous allons sélectionner toutes les données dans la table "employee" et nous allons les incorporer dans un langage HTML pour pouvoir les afficher sur notre page Web.
+
+## Déploiement DB
+
+Pour mettre en place notre container de DB, nous allons partir sur une image MySQL.
+
+![image](https://user-images.githubusercontent.com/117582919/235458939-c0272c1f-d35c-499b-8818-e03aa45d7e05.png)
+
+Les étapes sont relativement simples puisque nous n'avons qu'à lancer une base de donnée, puis d'y attribuer un nom, un user et son mot de passe ainsi que d'un mot de passe pour le user Root. Nous allons alors lui attribuer le fichier setup.sql.
+
+![image](https://user-images.githubusercontent.com/117582919/235459555-5a84ac24-617f-40fe-bcd6-6a8dde90e2d5.png)
+
+Dans ce fichier ce trouve la création de la table "employee" avec un id, un nom, un prénom et un email dans la DB "test". Nous insérons alors différentes données représentant des employés dans la base de donnée.
+
+
