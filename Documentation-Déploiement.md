@@ -108,7 +108,8 @@ Pour y parvenir, il suffit de suivre les étapes comme dans la capture d'écran 
 
 Il vous suffira d'éditer le fichier resolv.conf avec la commande nano, une fois dedans, vous modifiez l'adresse et vous enregistrez la modification avec ctrl+x.
 
-![image](https://user-images.githubusercontent.com/117582919/235654416-82477be7-fcd0-46d4-8113-125105117e2d.png)-> 
+![image](https://user-images.githubusercontent.com/117582919/235654416-82477be7-fcd0-46d4-8113-125105117e2d.png)
 ![image](https://user-images.githubusercontent.com/117582919/235654519-f13559a3-1576-4a55-a594-5b811336da5a.png)
+
 Cette opération est valable pour tous les users.
 
