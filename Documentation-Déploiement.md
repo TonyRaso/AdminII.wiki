@@ -96,3 +96,18 @@ En spécifiant dans le resolv.conf l'adresse du Resolver qui sera attribué à c
 
 Il ne faut évidement pas oublier de spécifier son adresse IPv4 dans le réseau ainsi que le réseau auquel il va appartenir.
 Une fois que tout ceci est fait, il faudra relancer le docker-compose afin de créer ce nouveau container et le tour est joué!
+
+## Problèmes connus
+
+1. Pour le moment, l'utilisation des commandes Docker doivent se faire avec l'utilisation du "sudo" en début de commandes. ex: "sudo docker compose up -d". Sans cette commande de privilège, vous rencontrerez une erreur qui vous dira que vous n'avez pas les permissions nécessaires à l'exécution de commandes Docker.
+
+2. Lors de l'utilisation d'un user, il se pourrait qu'il n'arrive pas à contacter un service du réseau, quel qu'il soit. Il y a de fortes chances que cette erreur soit due à une mauvaise adresse renseignée dans le fichier resolv.conf du user. Il vous suffira alors simplement d'aller changer cette adresse pour y mettre celle du résolveur --> 192.168.0.6
+Pour y parvenir, il suffit de suivre les étapes comme dans la capture d'écran ci-dessous:
+
+![image](https://user-images.githubusercontent.com/117582919/235654103-6a2867b7-7bdc-44a3-919d-b5f6e7646139.png)
+
+Il vous suffira d'éditer le fichier resolv.conf avec la commande nano, une fois dedans, vous modifiez l'adresse et vous enregistrez la modification avec ctrl+x.
+
+![image](https://user-images.githubusercontent.com/117582919/235654416-82477be7-fcd0-46d4-8113-125105117e2d.png) --> 
+![image](https://user-images.githubusercontent.com/117582919/235654519-f13559a3-1576-4a55-a594-5b811336da5a.png)
+
