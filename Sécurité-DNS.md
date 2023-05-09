@@ -1,4 +1,9 @@
-## 1. Identification des risques
+## 1. Les assets
+
+* Serveur DNS de l'entreprise
+* Confidentialité des requêtes DNS
+
+## 2. Identification des risques
 
 Le DNS existait déjà avant même que l'on pense à mettre en place les premières sécurité en informatique et sur le réseau Internet. Il a donc depuis toutes ces années été étudié et exploité par pleins de personnes différentes à des fins malveillantes. Des attaques existent donc, mais nous verrons que des contre-mesures ont été créées et mises en place.
 
@@ -10,7 +15,7 @@ Dans les différentes attaques qui peuvent se produire, nous avons :
 
 * DDoS : Déni de service en français, le DDoS consiste à rendre un service indisponible. Pour ce faire, l'attaquant va simplement envoyer une quantité énorme de trafic en même temps, ce qui va le faire saturer et du coup planter. 
 
-## 2. Contre-mesures
+## 3. Contre-mesures
 
 Bien évidemment, il existe maintenant des moyens pour bien sécuriser notre service DNS et ainsi éviter ce genre d'attaques décrites juste au dessus.  
 Des premières solutions qu'on pourrait décrire comme simples et efficaces seraient de : 
