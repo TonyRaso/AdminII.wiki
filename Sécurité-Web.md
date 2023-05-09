@@ -39,6 +39,20 @@ Afin de se protéger contre les attaques par injection SQL, il suffit de format�
 * Analyser les requêtes reçues 
 
 Il est presque impossible de lutter contre les attaques de dos absolument efficacement. 
-Ce que l'on peut faire est analyser le trafic en temps réel 
+Ce que l'on peut faire est analyser le trafic en temps réel et installer un pare-feu.
+
+
+## 4. La maintenance
+
+* Utiliser des logiciels mis à jour 
+  Garder à jours les outils qu'on utilise réduit les chances que les hackers puissent trouver des failles
+
+* Supprimer les composants inutiles 
+  Il est important que seul les composants inutiles soient supprimé, car ils représentent une menace supplémentaire
+
+* Monitoring 
+  Continuer à surveiller les logs du sites pour détecter une éventuelle connexion suspecte. 
+
+***
 
 Rasoamanana Tony 
