@@ -7,9 +7,9 @@
 
   Le site vitrine de l'entreprise est le premier contact qui est fait avec un client. Il faut qu'il soit bien celui voulu par l'entreprise.
 
-* Déni de service
+* Le service web
+  Il faut être sûr que la page internet de l'entreprise ne soit presque jamais hors service.
 
-  Si le serveur reçoit un nombre anormalement grand de requêtes il risque de ne plus fonctionner et d'entrainer une panne du site.
 
 ## 2. Les risques
 * Accès extérieur à la DB par injections SQL
@@ -29,9 +29,18 @@ Usurpation du domaine | faible | Moyen | moyen | ? |
 DOS | moyen | Très Fort | Fort | Limiter le traffic |
 
 
-## 3. Mesures à mettre en place
+## 3. Les Contres-Mesures à mettre en place
 * Créer un utilisateur non privilégié sur la DB 
+
+Créer plusieurs utilisateurs avec uniquement les droits nécessaires à leur tâches permet de minimiser les risques dans le cas où un entité tierce obtient l'accès à un de ces utilisateurs.
+
 * Formater les données encodées par l'utilisateur 
+
+Afin de se protéger contre les attaques par injection SQL, il suffit de formaté les données reçu par le client pour qu'elle ne soient pas directement envoyé à la DB.
+
 * Analyser les requêtes reçues 
+
+Il est presque impossible de lutter contre les attaques de dos absolument efficacement. 
+Ce que l'on peut faire est analyser le trafic en temps réel 
 
 Rasoamanana Tony
