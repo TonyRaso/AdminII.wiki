@@ -8,6 +8,7 @@
   Le site vitrine de l'entreprise est le premier contact qui est fait avec un client. Il faut qu'il soit bien celui voulu par l'entreprise.
 
 * Le service web
+
   Il faut être sûr que la page internet de l'entreprise ne soit presque jamais hors service.
 
 
@@ -18,29 +19,26 @@ Si un utilisateur réussi à rentrer en contact avec la DB, il pourrait sortir t
 * Usurpation du domaine
 Des personnes mal intentionnés pourrait usurper l'identité de notre entreprise et arnaquer les clients. C'est pourquoi il faut être sûr que notre nom de domaine est sécurisé.
 
-* Attaque par dénis de service
+* Attaque par dénis de service 
 Cette attaque consiste à surcharger un service avec des fausses requêtes afin de le rendre inaccessible. 
 
 
-Menace| Probabilité | Impact | Estimation du risque | Contre-mesure |
--- | -- | -- | -- | -- |
-Injection SQL | faible | Fort | moyen | Formatage des données de l'utilisateur |
-Usurpation du domaine | faible | Moyen | moyen | ? |
-DOS | moyen | Très Fort | Fort | Limiter le traffic |
+Menace| Probabilité | Impact | Estimation du risque | Contre-mesure | 
+-- | -- | -- | -- | -- | 
+Injection SQL | faible | Fort | moyen | Formatage des données de l'utilisateur | 
+Usurpation du domaine | faible | Moyen | moyen | ? | 
+DOS | moyen | Très Fort | Fort | Limiter le trafic | 
 
 
-## 3. Les Contres-Mesures à mettre en place
-* Créer un utilisateur non privilégié sur la DB 
-
-Créer plusieurs utilisateurs avec uniquement les droits nécessaires à leur tâches permet de minimiser les risques dans le cas où un entité tierce obtient l'accès à un de ces utilisateurs.
+## 3. Les Contre-Mesures à mettre en place 
 
 * Formater les données encodées par l'utilisateur 
 
-Afin de se protéger contre les attaques par injection SQL, il suffit de formaté les données reçu par le client pour qu'elle ne soient pas directement envoyé à la DB.
+Afin de se protéger contre les attaques par injection SQL, il suffit de formaté les données reçu par le client pour qu'elle ne soient pas directement envoyé à la DB. 
 
 * Analyser les requêtes reçues 
 
 Il est presque impossible de lutter contre les attaques de dos absolument efficacement. 
 Ce que l'on peut faire est analyser le trafic en temps réel 
 
-Rasoamanana Tony
+Rasoamanana Tony 
