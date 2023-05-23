@@ -1,7 +1,10 @@
 ## 1. Les assets
 
-* Serveur DNS de l'entreprise
-* Confidentialité des requêtes DNS
+* Serveur DNS de l'entreprise, Le serveur DNS de l'entreprise comprend plusieurs composants, notamment :
+  * DNS public : Fournit des enregistrements DNS accessibles depuis Internet pour les domaines de l'entreprise.
+  * SOA (Start of Authority) Internet : Fait autorité sur la zone DNS de l'entreprise et fournit des informations de base sur la zone.
+  * Résolveur : Répond aux requêtes DNS émises par les clients internes de l'entreprise.
+* Confidentialité des requêtes DNS : Les requêtes DNS sont généralement transmises en clair, ce qui signifie que les informations qu'elles contiennent peuvent être interceptées et lues par des attaquants.
 
 ## 2. Identification des risques
 
@@ -29,6 +32,33 @@ Il existe également le DNSSEC (Domain Name System Security Extensions) qui est 
 
 Menace| Probabilité | Impact | Estimation du risque | Contre-mesure |
 -- | -- | -- | -- | -- |
-ID Spooging | Elevé | Fort | Moyen | Pare-feu |
+Confidentialité DNS | Moyen | Fort | Moyen | DoH/DoT |
+ID Spooging | Elevé | Fort | Moyen | DNSSEC |
 Cache Poisoning | Elevé | Fort | Moyen | DNSSEC |
 DDoS | Moyen | Fort | Fort | Pare-feu |
+
+Voici donc les contre-mesures en fonction des menaces : 
+
+* Confidentialité des requêtes DNS :
+  * Utilisation du DNS over HTTPS (DoH) ou du DNS over TLS (DoT) : Ces protocoles chiffrent les requêtes DNS, renforçant ainsi la confidentialité et empêchant leur interception et leur lecture par des tiers.
+* Protection contre l'ID Spoofing :
+  * Mise en place d'une politique stricte de filtrage des adresses IP au niveau du pare-feu pour restreindre l'accès aux services DNS aux adresses IP autorisées.
+  * Mise en œuvre de l'authentification et de l'identification des utilisateurs pour accéder aux services DNS, ce qui réduit les risques d'usurpation d'identité.
+* Protection contre le Cache Poisoning :
+  * Mise en œuvre de DNSSEC : Le DNSSEC garantit l'intégrité et l'authenticité des réponses DNS en utilisant des signatures numériques. Cela empêche les attaquants de falsifier les réponses DNS et de rediriger les utilisateurs vers des sites malveillants.
+* Protection contre les attaques DDoS :
+  * Mise en place d'une infrastructure de mitigation des DDoS : L'utilisation de services de protection DDoS tiers peut aider à détecter et à atténuer les attaques DDoS en filtrant le trafic malveillant et en maintenant la disponibilité des services DNS.
+
+## 4. Risques résiduels
+
+* Confidentialité des requêtes DNS :
+  * Risque résiduel : Bien que l'utilisation du DNS over HTTPS (DoH) ou du DNS over TLS (DoT) renforce la confidentialité des requêtes DNS, il faut s'assurer de la bonne mise en place et la compatibilité de ces protocoles avec les clients et serveurs DNS. Une mauvaise configuration pourrait entraîner une exposition potentielle des requêtes DNS.
+
+* Protection contre l'ID Spoofing :
+  * Risque résiduel : Bien que le filtrage des adresses IP au niveau du pare-feu et l'authentification des utilisateurs puissent réduire le risque d'ID Spoofing, il est possible qu'une attaque réussisse si l'attaquant parvient à compromettre les adresses IP autorisées ou à obtenir des informations d'identification légitimes. Une surveillance continue et des procédures d'authentification solides sont donc nécessaires.
+
+* Protection contre le Cache Poisoning :
+  * Risque résiduel : Si la configuration ou la gestion des clés DNSSEC est incorrecte, cela peut introduire des vulnérabilités et engendrer une moins bonne efficacité du DNSSEC. Une gestion rigoureuse des clés et des mécanismes de mise à jour est essentielle.
+
+* Protection contre les attaques DDoS :
+  * Risque résiduel : Malgré les protections qui peuvent être mise en place, il faut savoir qu'il reste possible de subir une attaque DDoS si celle-ci est plus sophistiquée, ce qui pourrait paralyser partiellement ou complètement les services DNS. Une surveillance et des tests de résistances aux attaques DDoS et des mises à jour régulières des mécanismes de défense sont donc vivement recommandés.
