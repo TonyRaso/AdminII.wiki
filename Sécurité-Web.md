@@ -68,6 +68,13 @@ Ce que l'on peut faire est d'analyser le trafic en temps réel et installer un p
 
 * Mettre des mots de passe complexe chez les comptes clients
 
+* HTTPS 
+
+HTTPS est la version sécurisé du protocole HTTP avec le chiffrement TLS (Transport Layer Security). HTTPS permet, entre autre, de vérifier l'authenticité d'un site via un certificat 
+
+
+
+
 ## 4. Risques résiduels
 * Avec l'évolution de la puissance de calcul continue, les méthodes de cryptages doivent être mis à jour régulièrement
 
