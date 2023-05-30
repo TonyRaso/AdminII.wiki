@@ -63,7 +63,7 @@ Voici donc les contre-mesures en fonction des menaces :
 * Protection contre les attaques DDoS :
   * Risque résiduel : Malgré les protections qui peuvent être mise en place, il faut savoir qu'il reste possible de subir une attaque DDoS si celle-ci est plus sophistiquée, ce qui pourrait paralyser partiellement ou complètement les services DNS. Une surveillance et des tests de résistances aux attaques DDoS et des mises à jour régulières des mécanismes de défense sont donc vivement recommandés.
 
-# 5. Validation
+## 5. Validation
 Afin d'avoir une validation constante de notre sécurité DNS, nous listons ici de bonnes pratiques à considérer : 
 
 * Analyser les logs des serveurs afin de surveiller les activités suspectes, tentatives d'attaque.
@@ -72,7 +72,7 @@ Afin d'avoir une validation constante de notre sécurité DNS, nous listons ici 
 * Repasser en revue les fichiers de configuration des serveurs DNS, y compris les access lists, politiques de Pare-Feu, etc.
 
 
-# 6. Maintenance
+## 6. Maintenance
 
 Afin de s'assurer d'un bon fonctionnement et d'une bonne sécurité maintenue pour le service DNS, voici quelques points qui sont à respecter : 
 
