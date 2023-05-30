@@ -51,19 +51,13 @@ Voici donc les contre-mesures en fonction des menaces :
 
 ## 4. Risques résiduels
 
+Pour ce projet, seul le DNSSEC et un pare-feu venant de la VM seront mis en place. Il y a donc des risques résiduels, notamment sur :
+
 * Confidentialité des requêtes DNS :
-  * Risque résiduel : Bien que l'utilisation du DNS over HTTPS (DoH) ou du DNS over TLS (DoT) renforce la confidentialité des requêtes DNS, il faut s'assurer de la bonne mise en place et la compatibilité de ces protocoles avec les clients et serveurs DNS. Une mauvaise configuration pourrait entraîner une exposition potentielle des requêtes DNS.
-
-* Protection contre l'ID Spoofing :
-  * Risque résiduel : Bien que le filtrage des adresses IP au niveau du pare-feu et l'authentification des utilisateurs puissent réduire le risque d'ID Spoofing, il est possible qu'une attaque réussisse si l'attaquant parvient à compromettre les adresses IP autorisées ou à obtenir des informations d'identification légitimes. Une surveillance continue et des procédures d'authentification solides sont donc nécessaires.
-
-* Protection contre le Cache Poisoning :
-  * Risque résiduel : Si la configuration ou la gestion des clés DNSSEC est incorrecte, cela peut introduire des vulnérabilités et engendrer une moins bonne efficacité du DNSSEC. Une gestion rigoureuse des clés et des mécanismes de mise à jour est essentielle.
-
-* Protection contre les attaques DDoS :
-  * Risque résiduel : Malgré les protections qui peuvent être mise en place, il faut savoir qu'il reste possible de subir une attaque DDoS si celle-ci est plus sophistiquée, ce qui pourrait paralyser partiellement ou complètement les services DNS. Une surveillance et des tests de résistances aux attaques DDoS et des mises à jour régulières des mécanismes de défense sont donc vivement recommandés.
+  * Risque résiduel : L'absence sur DoH (DNS over HTTPS) laissera une faille quant à la confidentialité des requêtes DNS. Sans HTTPS, celles-ci ne sont pas chiffrées et se déplaceront donc en claires sur le réseau, rendant leur interception risquée.
 
 ## 5. Validation
+
 Afin d'avoir une validation constante de notre sécurité DNS, nous listons ici de bonnes pratiques à considérer : 
 
 * Analyser les logs des serveurs afin de surveiller les activités suspectes, tentatives d'attaque.
