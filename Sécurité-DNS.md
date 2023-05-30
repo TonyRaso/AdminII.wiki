@@ -23,10 +23,10 @@ Dans les différentes attaques qui peuvent se produire, nous avons :
 Bien évidemment, il existe maintenant des moyens pour bien sécuriser notre service DNS et ainsi éviter ce genre d'attaques décrites juste au dessus.  
 Des premières solutions qu'on pourrait décrire comme simples et efficaces seraient de : 
 
-* Patcher les failles de sécurité en mettant à jour nos logiciels régulièrement
-* Configurer des access lists sur les serveurs afin de restreindre l'acceptation des requêtes
-* S'assurer d'une bonne architecture réseau et d'une bonne isolation entre le publique et le privé
-* La mise en place d'un Pare-feu.
+* Patcher les failles de sécurité en mettant à jour nos logiciels régulièrement, y compris les mises à jour spécifiques liées aux contrôles d'accès sur les différents serveurs DNS.
+* Configurer des access lists sur les serveurs afin de restreindre l'acceptation des requêtes. Par exemple, le serveur DNS publique (SOA publique) ne devrait pas effectuer de résolution ou transfert de zone, mais uniquement accepter les requêtes Internet.
+* S'assurer d'une bonne architecture réseau et d'une bonne isolation entre le publique et le privé. S'assurer d'une segmentation claire entre les réseaux publiques et privés, en utilisant des sous-réseaux spécifiques pour les serveurs DNS internes.
+* La mise en place de règles de Pare-feu spécifiques pour chaque serveur DNS en tenant compte des spécificités et contrôles d'accès requis de chacun. Par exemple, le résolveur devrait uniquement autoriser la récursion depuis les sous-réseaux internes autorisés.
 
 Il existe également le DNSSEC (Domain Name System Security Extensions) qui est un protocole de sécurité qui va garantir l'intégrité et l'authenticité des réponses DNS. Ce protocole utilise la cryptographie à l'aide d'une clé publique pour signer numériquement les enregistrements DNS. On aura donc les mêmes réponses DNS au début de l'envoi et à leur arrivée.
 
@@ -62,3 +62,21 @@ Voici donc les contre-mesures en fonction des menaces :
 
 * Protection contre les attaques DDoS :
   * Risque résiduel : Malgré les protections qui peuvent être mise en place, il faut savoir qu'il reste possible de subir une attaque DDoS si celle-ci est plus sophistiquée, ce qui pourrait paralyser partiellement ou complètement les services DNS. Une surveillance et des tests de résistances aux attaques DDoS et des mises à jour régulières des mécanismes de défense sont donc vivement recommandés.
+
+# 5. Validation
+Afin d'avoir une validation constante de notre sécurité DNS, nous listons ici de bonnes pratiques à considérer : 
+
+* Analyser les logs des serveurs afin de surveiller les activités suspectes, tentatives d'attaque.
+* S'assurer de la bonne compatibilité entre les protocoles de sécurité et les serveurs DNS utilisés.
+* Faire des tests de pénétration et d'attaques simulées pour voir si tout est mis en place comme il faut.
+* Repasser en revue les fichiers de configuration des serveurs DNS, y compris les access lists, politiques de Pare-Feu, etc.
+
+
+# 6. Maintenance
+
+Afin de s'assurer d'un bon fonctionnement et d'une bonne sécurité maintenue pour le service DNS, voici quelques points qui sont à respecter : 
+
+* Faire régulièrement les mises à jour et patch de sécurité des seerveurs DNS
+* Rester à l'affut sur de nouvelles menaces éventuelles et vulnérabilités qui pourraient voir le jour.
+* Offrir régulièrement des formations de bonnes pratiques de sécurité DNS au personnel responsable.
+* Simuler des attaques afin d'en corriger les éventuelles failles.
