@@ -45,6 +45,13 @@ Et un fichier woodytoys.lab.reverse qui aura le même rôle mais en "reverse" pu
 
 ![image](https://user-images.githubusercontent.com/117582919/234875491-dc201457-4243-4e25-ae31-f589dbef67d5.png)
 
+## Déploiement Mail
+Le serveur mail permet aux utilisateurs interne de woodytoys de s'envoyer des emails. Pour cela, il utilise les technologies dovecot et postfix pour les protocoles POP3/IMAP et SMTP via le Dockerfile suivant
+
+![image](https://github.com/TonyRaso/AdminII/assets/107679535/227b709a-195a-49e3-b836-7f3170ed3a58)
+
+Ensuite, pour pouvoir envoyer des mails, il faut tout d'abord créer des utilisateurs via la commande 'adduser' qui pourront chacun se connecter via leur machine connecté au réseau interne.  
+
 ## Déploiement Web
 
 ![image](https://user-images.githubusercontent.com/117582919/235456440-46e8dad6-3c33-4a0f-b94d-d7618296d0af.png)
@@ -113,3 +120,34 @@ Il vous suffira d'éditer le fichier resolv.conf avec la commande nano, une fois
 
 Cette opération est valable pour tous les users.
 
+
+# Déploiement réseau externe
+
+## SOA Publique
+Le SOA publique a pour devoir de gérer les requêtes reçues sur le port 53 de notre machine virtuelle, sur l'ip publique 20.50.193.52, et de résoudre les noms de machines pour notre domaine, l1-4.ephec-ti.be. 
+
+### Fichiers de configuration
+Pour cela, le SOA est configuré à l'aide de deux fichiers, un fichier named.conf qui autorise les requêtes de n'importe qui sur le port 53 et qui spécifie la zone forward "l1-4.ephec-ti.be"
+
+![image](https://github.com/TonyRaso/AdminII/assets/107679535/c85e5334-f3c7-417f-92e4-d28d7bec5141)
+
+
+Pour cette zone, nous spécifions le fichier l1-4.ephec-ti.be(.signed pour la sécurisation) qui désignera les quatre services publiques. Qui ont tous évidemment la même adresse ip car ils sont hébergés sur la même machine virtuelle.
+
+![image](https://github.com/TonyRaso/AdminII/assets/107679535/513f92bd-f5ed-4c2a-bad8-65590d2ca1e4)
+
+## Web Publique
+
+Le serveur web publique a pour but d'héberger deux sites disponible sur internet. Le premier, b2b.l1-4.ephec-ti.be, est un site dynamique relié à la base de donnée écrit en php. Le second, www.l1-4.ephec-ti.be, est un site statique réalisé simplement avec du html et css.
+Les deux sites étant hébergé sur le un seul container dispose de la même adresse ip, mais sont différenciable grâce au virtual Hosting. 
+
+Le conteneur est généré par le Dockerfile suivant 
+
+![image](https://github.com/TonyRaso/AdminII/assets/107679535/b432b927-80e6-464e-af35-a21bdea15e5b)
+
+Il permet d'installer les outils nécessaire au bon déploiement de serveurs apache sur la machine. De créer des dossiers de stockage pour les logs et de copier les fichiers de configurations des sites.
+
+## Mail publique
+
+Nous avons rencontré des problèmes lors de l'implémentation du service Mail, principalement parce que nous hébergeons nos containers depuis une VM Azure, qui bloque les ports utilisés. Cependant, le service fonctionne en interne et un utilisateur hors du réseaux interne peut se connecter à sa boite mail par internet. 
+Son développement est rigoureusement le même que le service mail interne, si ce n'est que nous le rendons accessible sur internet.
