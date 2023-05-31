@@ -27,4 +27,20 @@ On peut ainsi utiliser les commandes
 
 ## Erreurs courantes 
 
+* Erreur de syntaxe dans les fichiers de configuration:
+
+Des erreurs de syntaxe, telles que des oublis de points à la fin des noms de domaine complets ou une mauvaise structure des entrées DNS, est vite arrivé.
+
+Pour résoudre ce problème, il est essentiel de vérifier que toutes les entrées sont correctement formatées:
+
+on peut utiliser l'outil `named-checkconf` mentionné plus haut. Et relire les fichiers pour vérifier que les noms de domaines ont été écris correctement.
+
+* Adresses IP 
+
+Il est toujours bon de vérifier que nous avons indiqué les bonnes adresse ip pour chacun des services, simplement inverser deux adresses dans le RR peut rendre un serveur inatteignable.
+
+# Le Web
+
+## Ajout et suppression d'un site web
+
 
