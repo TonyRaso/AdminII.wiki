@@ -123,6 +123,14 @@ Cette opération est valable pour tous les users.
 
 # Déploiement réseau externe
 
+## Hébergement cloud
+Nous avons choisis une VM azure pour servir d'hébergement. Pour se faire, nous avons pris un abonnement chez Azure via notre compte étudiant. 
+
+Nous avons ensuite été attribuer d'une machine virtuelle possédant une adresse ip publique. 
+Nous pouvons nous y connecter via ssh depuis n'importe quel machine possédant la clé. 
+
+Ensuite, il nous a suffis de clone le github pour récupérer tous nos fichiers et directement lancer nos docker avec le fichier docker-compose.
+
 ## SOA Publique
 Le SOA publique a pour devoir de gérer les requêtes reçues sur le port 53 de notre machine virtuelle, sur l'ip publique 20.50.193.52, et de résoudre les noms de machines pour notre domaine, l1-4.ephec-ti.be. 
 
