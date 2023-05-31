@@ -53,7 +53,16 @@ Accès aux données sensibles | Moyen | Très Fort | Très Fort | cryptage des d
 4. Accès aux données sensibles
 5. Injection SQL
 6. Bruteforce
+
 ## 3. Les Contre-Mesures à mettre en place 
+
+* Chiffrer les communications et les données sensibles
+
+Cette contre-mesure a pour but de chiffrer les communications entre le client et le serveur, ainsi que les données sensibles stockées dans la base de données. Pour cela, il faut mettre en place le protocole HTTPS (HTTP over TLS) avec un certificat valide. Le chiffrement des données assure la confidentialité et l'intégrité des données, empêchant les pirates d'intercepter ou de modifier les données sensibles.
+
+* Mettre des mots de passe complexe chez les comptes clients
+
+L'utilisation de mots de passe complexe est essentielle pour empêcher les attaques par bruteforce. Il est recommandé d'imposer des mots de passe d'une longueur minimale suffisante, en plus de l'utilisation de caractères spéciaux, de lettres majuscules et minuscules, ainsi que de chiffres.
 
 * Formater les données encodées par l'utilisateur 
 
@@ -61,18 +70,15 @@ Afin de se protéger contre les attaques par injection SQL, il suffit de formate
 
 * Analyser les requêtes reçues 
 
-Il est presque impossible de lutter contre les attaques de dos absolument efficacement. 
-Ce que l'on peut faire est d'analyser le trafic en temps réel et installer un pare-feu.
+Il est presque impossible de lutter contre les attaques de dos absolument efficacement. Ce que l'on peut faire est d'analyser le trafic en temps réel et installer un pare-feu.
 
-* Chiffrer les communications et les données sensibles
+* Isolation et droits d'accès sécurisés pour la base de données :
 
-* Mettre des mots de passe complexe chez les comptes clients
+Il est essentiel de mettre en place une isolation appropriée pour la base de données en isolant ce serveur des autres services. Cela permet de bloquer l'accès direct à la base de données depuis l'extérieur et de réduire les risques d'infiltration dans la base de données. De plus, il est recommandé d'attribuer des droits spécifiques à chaque utilisateur/services, en leur donnant uniquement les privilèges nécessaires pour effectuer leurs tâches, et en évitant l'utilisation de comptes avec des privilèges superflu.
 
-* HTTPS 
+* Utilisation d'HTTPS
 
-HTTPS est la version sécurisé du protocole HTTP avec le chiffrement TLS (Transport Layer Security). HTTPS permet, entre autre, de vérifier l'authenticité d'un site via un certificat 
-
-
+La mise en place du protocole HTTPS est essentielle pour garantir une communication sécurisée entre les utilisateurs et le serveur web. Cela permet de crypter les données échangées et d'authentifier le site, réduisant ainsi les risques de d'interception des données.
 
 
 ## 4. Risques résiduels
