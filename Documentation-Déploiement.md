@@ -45,6 +45,13 @@ Et un fichier woodytoys.lab.reverse qui aura le même rôle mais en "reverse" pu
 
 ![image](https://user-images.githubusercontent.com/117582919/234875491-dc201457-4243-4e25-ae31-f589dbef67d5.png)
 
+### Ajouter/Supprimer un nouveau domaine connu au SOA 
+
+Pour ajouter un nouveau service au réseau et le renseigner au SOA, il suffit de lui injecter une ligne dans son fichier de configuration "woodytoys.lab" qui se trouve à la racine du dossier du dossier soa. Par exemple, si nous décidons d'ajouter un nouveau serveur mail,il faudra rajouter la ligne suivante :
+mail_2    IN    A     @adresse_ip_serveur
+
+Pour supprimer un domaine il suffit simplement de faire l'inverse : supprimer la ligne correspondant au service que nous ne souhaitons plus conserver.
+
 ## Déploiement Mail
 Le serveur mail permet aux utilisateurs interne de woodytoys de s'envoyer des emails. Pour cela, il utilise les technologies dovecot et postfix pour les protocoles POP3/IMAP et SMTP via le Dockerfile suivant
 
