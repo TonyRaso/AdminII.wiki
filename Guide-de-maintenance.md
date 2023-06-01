@@ -120,9 +120,9 @@ Il est aussi utile d'utiliser les outils de débogage tel que MxTools. Et simple
 
 En effet, ceux-ci sont bloqué par Azure afin de ne pas servir de serveur générateur de spam. Avec un abonnement étudiant il est impossible d'envoyer des mails depuis une VM azure, mais il est possible de le faire en faisant une demande auprès d'Azure en tant qu'entreprise et de vérifier certaines conditions. 
 
-* Les ports du conteneurs
+* Les ports du conteneur
 
-Il arrive que les bon ports ne soient pas ouvert et cela compromet évidemment le bon fonctionnement du service mail.
+Il arrive que les bon ports ne soient pas ouvert et cela compromet évidemment le bon fonctionnement du service mail. On peut le vérifier avec un `docker ps`
 
 * L'adresse du résolveur chez les utilisateurs interne
 
