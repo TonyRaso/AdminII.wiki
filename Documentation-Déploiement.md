@@ -140,7 +140,7 @@ Dans le PHP, nous avons la communication avec la DB à l'aide de l'ip de celle-c
 
 ## Troubleshooting
 
-Comme toujours, il est possible de regarder les logs du conteneurs via la commande `docker logs web_publique`. Bien que limité, cette commande offre un premier aperçu rapide sur le problème.
+Comme toujours, il est possible de regarder les logs du conteneurs via la commande `docker logs web_interne`. Bien que limité, cette commande offre un premier aperçu rapide sur le problème.
 
 Ensuite, il est important de vérifier les logs du service web. Chaque page possède ses propres logs, se trouvant dans `/var/www/html/[b2b/www].l1-4.ephec-ti.be/logs` (b2b pour le site b2b et www pour le site vitrine)
 
@@ -149,7 +149,7 @@ Ensuite, il est important de vérifier les logs du service web. Chaque page poss
 
 * Restart du conteneur
 
-Si vous avez modifiez le dockerfile ou simplement les fichiers de configuration un simple restart ou compose down/up ne prendra pas en compte les modifications car l'image restera inchangé. Pour ce faire, il faut absolument supprimer le conteneur `docker rm web_publique`, son image `docker rmi [nom de l'image]`et recréer le tout avec par exemple la commande `docker compose up`
+Si vous avez modifiez le dockerfile ou simplement les fichiers de configuration un simple restart ou compose down/up ne prendra pas en compte les modifications car l'image restera inchangé. Pour ce faire, il faut absolument supprimer le conteneur `docker rm web_interne`, son image `docker rmi [nom de l'image]`et recréer le tout avec par exemple la commande `docker compose up`
 
 * Exposition des ports
 
@@ -202,9 +202,7 @@ Une fois que tout ceci est fait, il faudra relancer le docker-compose afin de cr
 
 ## Problèmes connus
 
-1. Pour le moment, l'utilisation des commandes Docker doivent se faire avec l'utilisation du "sudo" en début de commandes. ex: "sudo docker compose up -d". Sans cette commande de privilège, vous rencontrerez une erreur qui vous dira que vous n'avez pas les permissions nécessaires à l'exécution de commandes Docker.
-
-2. Lors de l'utilisation d'un user, il se pourrait qu'il n'arrive pas à contacter un service du réseau, quel qu'il soit. Il y a de fortes chances que cette erreur soit due à une mauvaise adresse renseignée dans le fichier resolv.conf du user. Il vous suffira alors simplement d'aller changer cette adresse pour y mettre celle du résolveur --> 192.168.0.6
+1. Lors de l'utilisation d'un user, il se pourrait qu'il n'arrive pas à contacter un service du réseau, quel qu'il soit. Il y a de fortes chances que cette erreur soit due à une mauvaise adresse renseignée dans le fichier resolv.conf du user. Il vous suffira alors simplement d'aller changer cette adresse pour y mettre celle du résolveur --> 192.168.0.6
 Pour y parvenir, il suffit de suivre les étapes comme dans la capture d'écran ci-dessous:
 
 ![image](https://user-images.githubusercontent.com/117582919/235654103-6a2867b7-7bdc-44a3-919d-b5f6e7646139.png)
@@ -220,12 +218,13 @@ Cette opération est valable pour tous les users.
 # Déploiement réseau externe
 
 ## Hébergement cloud
-Nous avons choisis une VM azure pour servir d'hébergement. Pour se faire, nous avons pris un abonnement chez Azure via notre compte étudiant. 
+Nous avons choisi une VM Azure pour servir d'hébergement. Pour se faire, nous avons pris un abonnement chez Azure via notre compte étudiant. 
 
-Nous avons ensuite été attribuer d'une machine virtuelle possédant une adresse ip publique. 
-Nous pouvons nous y connecter via ssh depuis n'importe quel machine possédant la clé. 
+Nous avons ensuite été attribués d'une machine virtuelle possédant une adresse ip publique. 
+Nous pouvons nous y connecter via ssh depuis n'importe quelle machine possédant la clé. 
 
-Ensuite, il nous a suffis de clone le github pour récupérer tous nos fichiers et directement lancer nos conteneurs à l'aide du fichier docker-compose.
+Ensuite, il nous a suffit de cloner le github pour récupérer tous nos fichiers et directement lancer nos conteneurs à l'aide du fichier docker-compose.
+[EDIT] : Le répertoire git n'est pas à jour avec les dernières modifications, celles-ci ont été faites directement sur la VM et il nous était impossible de se reconnecter a Git via notre VM.
 
 ## SOA Publique
 Le SOA publique a pour devoir de gérer les requêtes reçues sur le port 53 de notre machine virtuelle, sur l'ip publique 20.50.193.52, et de résoudre les noms de machines pour notre domaine, l1-4.ephec-ti.be. 
