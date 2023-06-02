@@ -1,5 +1,5 @@
 # Le DNS
-Accessible dans l'onglet "Documentation Déploiement".
+Accessible dans la page "Documentation Déploiement".
 
 # Le Web
 
