@@ -64,7 +64,7 @@ En cas de disfonctionnement du service, il est possible de lire les logs du cont
 
 Si le problème ne vient pas du container mais directement du service, il faut aller lire les logs dans le dossier /var/log/
 
-Une fois les logs analyser il est aussi important d'utiliser des outils afin de déterminer le problème. 
+Une fois les logs analysés il est aussi important d'utiliser des outils afin de déterminer le problème. 
 On peut ainsi utiliser les commandes
 * `dig` : permet de vérifier les enregistrements DNS
 * `nslookup` : permet d'effectuer des requêtes DNS interactives
@@ -78,11 +78,11 @@ Des erreurs de syntaxe, telles que des oublis de points à la fin des noms de do
 
 Pour résoudre ce problème, il est essentiel de vérifier que toutes les entrées sont correctement formatées:
 
-on peut utiliser l'outil `named-checkconf` mentionné plus haut. Et relire les fichiers pour vérifier que les noms de domaines ont été écris correctement.
+on peut utiliser l'outil `named-checkconf` mentionné plus haut. Et relire les fichiers pour vérifier que les noms de domaines ont été écrits correctement.
 
 * Adresses IP 
 
-Il est toujours bon de vérifier que nous avons indiqué les bonnes adresse ip pour chacun des services, simplement inverser deux adresses dans le RR peut rendre un serveur inatteignable.
+Il est toujours bon de vérifier que nous avons indiqué les bonnes adresses ip pour chacun des services, simplement inverser deux adresses dans le RR peut rendre un serveur inatteignable.
 
 
 ## Déploiement Mail
@@ -114,28 +114,7 @@ Le fichier .muttrc pour un utilisateur "momo" :
 
 ## Mise à jour du service
 
-Pour mettre à jour les logiciels utilisé par le serveur mail, dovecot et postfix. Il suffit de les mettre à jour avec la commande `apt upgrade postfix/dovecot`
-
-## Troubleshooting
-
-Comme d'habitude, il est possible d'accéder aux logs du conteneurs via la commande `docker logs mail_publique`.
-Il y a aussi les logs des outils dovecot et postifx que l'on peut retrouver dans le dossier /var/log du serveur mail. Qui donneront plus de détail concernant leur fonctions.
-Il est aussi utile d'utiliser les outils de débogage tel que MxTools. Et simplement tester les services mail par des utilisateurs internes et externes.
-
-## Erreurs courantes 
-
-* Les serveur mail publique hébergé sur une VM azure ne permet pas d'envoyer ni de recevoir les mails
-
-En effet, ceux-ci sont bloqué par Azure afin de ne pas servir de serveur générateur de spam. Avec un abonnement étudiant il est impossible d'envoyer des mails depuis une VM azure, mais il est possible de le faire en faisant une demande auprès d'Azure en tant qu'entreprise et de vérifier certaines conditions. 
-
-* Les ports du conteneur
-
-Il arrive que les bon ports ne soient pas ouvert et cela compromet évidemment le bon fonctionnement du service mail. On peut le vérifier avec un `docker ps`
-
-* L'adresse du résolveur chez les utilisateurs interne
-
-L'adresse du résolveur interne n'est pas immédiatement bien reçue lors du démarrage d'un utilisateur sur conteneur. Afin de changer l'adresse connue  par l'utilisateur, il suffit de modifier le ficher /etc/resolv.conf avec la bonne adresse.
-
+Pour mettre à jour les logiciels utilisés par le serveur mail, dovecot et postfix. Il suffit de les mettre à jour avec la commande `apt upgrade postfix/dovecot`.
 
 ## Déploiement Web
 
@@ -151,26 +130,6 @@ Nous aurons donc une simple page HTML, tout ce qu'il y a de plus basique, ainsi 
 ![image](https://user-images.githubusercontent.com/117582919/235458167-0357fd30-c9c2-4a09-8de4-a038ce9c29f0.png)
 
 Dans le PHP, nous avons la communication avec la DB à l'aide de l'ip de celle-ci, et les différents identifiants de connexion. Une fois la connexion à la DB établie, nous faisons une requête SQL. Dans ce cas-ci, nous allons sélectionner toutes les données dans la table "employee" et nous allons les incorporer dans un langage HTML pour pouvoir les afficher sur notre page Web.
-
-## Ajout et suppression d'un site web
-
-* Modification d'un page web
-
-Pour modifier le contenu d'une page existante, il suffit de modifier les fichiers dédiés. Dans le dossier web_publique, nous avons un dossier par site. 
-Si, par exemple nous voulons modifier le site de b2b, nous devons nous rendre dans le fichier b2b et directement modifier le fichier index.php.
-
-* Ajout d'une page web
-
-Il y a plusieurs moyen d'ajouter une nouvelle page web, il est possible de rajouter une page via le virtual hosting sur le serveur existant mais il est aussi possible de créer un autre serveur web qui hébergera la nouvelle page.
-
-La première méthode demande de créer un nouveau de fichier de configuration pour la page ainsi que des fichier logs et bien gérer le virtual hosting.
-
-La seconde est plus simple, en théorie il suffit de dupliquer le container web_publique et de le spécifier au service DNS. En ajustant évidemment les configurations pour apache.
-
-* Suppression d'une page web
-
-Pour supprimer une page de notre conteneur initiale, il suffit de retirer ses fichiers de configuration dans le Dockerfile et de spécifier au service DNS que la page n'existe plus. 
-
 
 ## Mise à jour du service
 
