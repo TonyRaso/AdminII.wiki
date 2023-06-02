@@ -45,7 +45,7 @@ Et un fichier woodytoys.lab.reverse qui aura le même rôle mais en "reverse" pu
 
 ![image](https://user-images.githubusercontent.com/117582919/234875491-dc201457-4243-4e25-ae31-f589dbef67d5.png)
 
-## Ajout et suppression d'un service
+### Ajout et suppression d'un service
 
 * Pour ajouter un nouveau domaine connu au SOA publique, il suffit de lui injecter une ligne dans son fichier de configuration "l1-4.ephec-ti.be" qui se trouve à la racine du dossier du dossier soa_publique. Par exemple, si nous décidons d'ajouter un nouveau serveur mail,il faudra rajouter la ligne suivante : 
 
@@ -54,11 +54,11 @@ Et un fichier woodytoys.lab.reverse qui aura le même rôle mais en "reverse" pu
 * Pour supprimer un domaine il suffit simplement de faire l'inverse : supprimer la ligne correspondant au service que nous ne souhaitons plus conserver.
 
 
-## Mise à jour du service
+### Mise à jour du service
 
 Pour ce service, peu de mise à jour est nécessaire, une simple mise à jour régulière de bind et des outils de troubleshooting sont suffisent. Les mise à jour se mettent à jour lors du re-build du container mais peuvent être faites manuellement à l'aide par exemple des commandes `sudo apt upgrade bind9` `apt update -y` `apt-get install net-tools`
 
-## Troubleshooting
+### Troubleshooting
 
 En cas de disfonctionnement du service, il est possible de lire les logs du container avec la commande `docker logs soa`. Mais ces messages sont limité.
 
@@ -70,7 +70,7 @@ On peut ainsi utiliser les commandes
 * `nslookup` : permet d'effectuer des requêtes DNS interactives
 * `named-checkconf` :  Vérifie la syntaxe du fichier de configuration Bind.
 
-## Erreurs courantes 
+### Erreurs courantes 
 
 * Erreur de syntaxe dans les fichiers de configuration:
 
@@ -92,7 +92,7 @@ Le serveur mail permet aux utilisateurs interne de woodytoys de s'envoyer des em
 
 Ensuite, pour pouvoir envoyer des mails, il faut tout d'abord créer des utilisateurs via la commande 'adduser' qui pourront chacun se connecter via leur machine connecté au réseau interne.  
 
-## Ajout et Suppression d'un utilisateur
+### Ajout et Suppression d'un utilisateur
 
 * Ajout d'un utilisateur
 
@@ -102,7 +102,7 @@ Pour ajouter un utilisateur mail, il suffit de se rendre dans le serveur mail, a
 
 Pour supprimer un utilisateur, cet aussi simple que pour l'ajout. La seul différence est qu'il faut utiliser la commande `deluser`
 
-## Utilisation du service par un utilisateur interne
+### Utilisation du service par un utilisateur interne
 
 Pour tester notre service de mail depuis un utilisateur, nous devons lancer un conteneur qui servira de poste de test sur le réseau. Pour ce faire, une fois que le conteneur du poste est lancé, nous devons accéder au terminal du conteneur et ajouter des utilisateurs. Pour ce faire, nous utilisons la même commande que lors de la création d'un user sur le serveur mail. Notez qu'il faut créer le même nom d'utilisateur et le même mot de passe sur le poste test que sur le serveur mail.
 
@@ -112,7 +112,7 @@ Le fichier .muttrc pour un utilisateur "momo" :
 
 ![image](https://github.com/TonyRaso/AdminII/assets/107679535/987e1086-159a-4789-a745-d2316779f112)
 
-## Mise à jour du service
+### Mise à jour du service
 
 Pour mettre à jour les logiciels utilisés par le serveur mail, dovecot et postfix. Il suffit de les mettre à jour avec la commande `apt upgrade postfix/dovecot`.
 
@@ -131,21 +131,21 @@ Nous aurons donc une simple page HTML, tout ce qu'il y a de plus basique, ainsi 
 
 Dans le PHP, nous avons la communication avec la DB à l'aide de l'ip de celle-ci, et les différents identifiants de connexion. Une fois la connexion à la DB établie, nous faisons une requête SQL. Dans ce cas-ci, nous allons sélectionner toutes les données dans la table "employee" et nous allons les incorporer dans un langage HTML pour pouvoir les afficher sur notre page Web.
 
-## Mise à jour du service
+### Mise à jour du service
 
 * Pour mettre à jour les services apache, la commande `apt upgrade apache2 ` est la plus basique mais très efficace. Il est aussi important de vérifier que les services d'apache sont à jour.
 
 * D'un point de vue sécurité, il est important de mettre régulièrement à jour les clés HTTPS. Cela peut se faire via le service certbot qui est installé dans le conteneur.
 
 
-## Troubleshooting
+### Troubleshooting
 
 Comme toujours, il est possible de regarder les logs du conteneurs via la commande `docker logs web_interne`. Bien que limité, cette commande offre un premier aperçu rapide sur le problème.
 
 Ensuite, il est important de vérifier les logs du service web. Chaque page possède ses propres logs, se trouvant dans `/var/www/html/[b2b/www].l1-4.ephec-ti.be/logs` (b2b pour le site b2b et www pour le site vitrine)
 
 
-## Erreurs courantes 
+### Erreurs courantes 
 
 * Restart du conteneur
 
