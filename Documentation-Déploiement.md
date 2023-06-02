@@ -60,7 +60,7 @@ Pour ce service, peu de mise à jour est nécessaire, une simple mise à jour r�
 
 ## Troubleshooting
 
-En cas de disfonctionnement du service, il est possible de lire les logs du container avec la commande `docker logs soa_publique`. Mais ces messages sont limité.
+En cas de disfonctionnement du service, il est possible de lire les logs du container avec la commande `docker logs soa`. Mais ces messages sont limité.
 
 Si le problème ne vient pas du container mais directement du service, il faut aller lire les logs dans le dossier /var/log/
 
@@ -101,6 +101,16 @@ Pour ajouter un utilisateur mail, il suffit de se rendre dans le serveur mail, a
 * Suppression d'un utilisateur
 
 Pour supprimer un utilisateur, cet aussi simple que pour l'ajout. La seul différence est qu'il faut utiliser la commande `deluser`
+
+## Utilisation du service par un utilisateur interne
+
+Pour tester notre service de mail depuis un utilisateur, nous devons lancer un conteneur qui servira de poste de test sur le réseau. Pour ce faire, une fois que le conteneur du poste est lancé, nous devons accéder au terminal du conteneur et ajouter des utilisateurs. Pour ce faire, nous utilisons la même commande que lors de la création d'un user sur le serveur mail. Notez qu'il faut créer le même nom d'utilisateur et le même mot de passe sur le poste test que sur le serveur mail.
+
+Une fois cette étape terminée, nous allons créer un fichier ".muttrc" qui sera un fichier de configuration permettant d'utiliser le service Mutt pour envoyer et consulter les e-mails reçus sur notre conteneur de messagerie.
+
+Le fichier .muttrc pour un utilisateur "momo" :
+
+![image](https://github.com/TonyRaso/AdminII/assets/107679535/987e1086-159a-4789-a745-d2316779f112)
 
 ## Mise à jour du service
 
@@ -168,6 +178,32 @@ Pour supprimer une page de notre conteneur initiale, il suffit de retirer ses fi
 
 * D'un point de vue sécurité, il est important de mettre régulièrement à jour les clés HTTPS. Cela peut se faire via le service certbot qui est installé dans le conteneur.
 
+
+## Troubleshooting
+
+Comme toujours, il est possible de regarder les logs du conteneurs via la commande `docker logs web_publique`. Bien que limité, cette commande offre un premier aperçu rapide sur le problème.
+
+Ensuite, il est important de vérifier les logs du service web. Chaque page possède ses propres logs, se trouvant dans `/var/www/html/[b2b/www].l1-4.ephec-ti.be/logs` (b2b pour le site b2b et www pour le site vitrine)
+
+
+## Erreurs courantes 
+
+* Restart du conteneur
+
+Si vous avez modifiez le dockerfile ou simplement les fichiers de configuration un simple restart ou compose down/up ne prendra pas en compte les modifications car l'image restera inchangé. Pour ce faire, il faut absolument supprimer le conteneur `docker rm web_publique`, son image `docker rmi [nom de l'image]`et recréer le tout avec par exemple la commande `docker compose up`
+
+* Exposition des ports
+
+Il semble évident mais facile d'oublier qu'il faut bien vérifier que les ports du conteneur soit bien ouvert et relié au ports de la VM, on peut le vérifier avec un `docker ps`, 
+![image](https://github.com/TonyRaso/AdminII/assets/107679535/5014fda8-913c-4a3a-a4e5-9c23bb4c6e60)
+
+et modifier les ports dans le docker-compose.yml
+
+![image](https://github.com/TonyRaso/AdminII/assets/107679535/2e2ced35-7c32-48db-a045-270d6dafcf4e)
+
+Il est possible aussi que d'autres conteneurs (ou autre processus) bloque le port que vous voulez ouvrir.
+
+
 ## Déploiement DB
 
 Pour mettre en place notre container de DB, nous allons partir sur une image MySQL.
@@ -230,7 +266,7 @@ Nous avons choisis une VM azure pour servir d'hébergement. Pour se faire, nous 
 Nous avons ensuite été attribuer d'une machine virtuelle possédant une adresse ip publique. 
 Nous pouvons nous y connecter via ssh depuis n'importe quel machine possédant la clé. 
 
-Ensuite, il nous a suffis de clone le github pour récupérer tous nos fichiers et directement lancer nos docker avec le fichier docker-compose.
+Ensuite, il nous a suffis de clone le github pour récupérer tous nos fichiers et directement lancer nos conteneurs à l'aide du fichier docker-compose.
 
 ## SOA Publique
 Le SOA publique a pour devoir de gérer les requêtes reçues sur le port 53 de notre machine virtuelle, sur l'ip publique 20.50.193.52, et de résoudre les noms de machines pour notre domaine, l1-4.ephec-ti.be. 
