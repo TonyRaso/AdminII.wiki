@@ -254,4 +254,5 @@ Il permet d'installer les outils nécessaire au bon déploiement de serveurs apa
 ## Mail publique
 
 Nous avons rencontré des problèmes lors de l'implémentation du service Mail, principalement parce que nous hébergeons nos containers depuis une VM Azure, qui bloque les ports utilisés. Cependant, le service fonctionne en interne et un utilisateur hors du réseaux interne peut se connecter à sa boite mail par internet. 
-Son développement est rigoureusement le même que le service mail interne, si ce n'est que nous le rendons accessible sur internet.
+
+Son développement est rigoureusement le même que le service mail interne, si ce n'est que nous le rendons accessible sur internet. 
