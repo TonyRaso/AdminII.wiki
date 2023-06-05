@@ -4,7 +4,7 @@
 - Délocalisation des services dans le Cloud.
 - Accès sécurisé aux services. 
 
-L'accès sécurisé est particulièrement important dans le sens où tout le monde ne doit pas avoir accès aux services de l'entreprise. Etant donné que les services seront délocalisés sur un Cloud ils seront donc hébergés à distance, ce qui veut dire que l'accès à ceux-ci peut très vite être mal géré. Une solution d'accès via un VPN sera alors envisagé. 
+L'accès sécurisé est particulièrement important dans le sens où tout le monde ne doit pas avoir accès aux services de l'entreprise. Etant donné que les services seront délocalisés sur un Cloud ils seront donc hébergés à distance, ce qui veut dire que l'accès à ceux-ci peut très vite être mal géré. Une solution d'accès via un VPN sera alors envisagée. 
 
 ## 2. Identification des besoins techniques
 
@@ -22,16 +22,50 @@ Pour notre projet, deux des principales architectures peuvent nous intéresser.
 * PaaS - Platform as a Service : Le fournisseur de services Cloud donne les réseaux, les serveurs et le stockage. Il ne restera plus qu'à monter les images Docker sur le Cloud.
 * IaaS - Infrastructure as a Service : Pas besoin d'acheter des serveurs, des réseaux ou du stockage de part l'infrastructure nécessaire. Une simple installation de machine virtuelle avec l'installation des services Docker devrons être fait. Suivi de la configuration de la zone interne et DMZ.  
   
-Pour ce projet, nous partirons sur une architecture IaaS. Mise en place de la VM, suivi de l'exécution du Docker Compose pour lancer tous les services et le tour sera joué. Plus facile, plus rapide.
+Pour ce projet, nous partirons sur une architecture IaaS. En effet, partir sur une Virtual Machine pour la mise en place de nos services à plusieurs avantages : 
+
+* La liberté de configuration : environnements personnalisés avec des configurations spécifiques.
+* Optimisation des ressources matérielles : une architecture IaaS nous donne la possibilité de payer pour ce dont on a besoin, si par exemple une machine mono-coeur avec 1Go de RAM est suffisante, alors partons la dessus et ne payons pas plus !
+* Migration et évolutivité : Les VM nous donne la possibilité de les évoluer pour une configuration plus importante, dans le cas où les demandes en ressources deviendraient plus grandes qu'au tout début. Et il est facile de récupérer les configurations et autres services pour migrer vers un autre environnement !
+* Sécurité : Un système de pare-feu peut très facilement être mis en place sur une VM ainsi que des politiques de sécurité spécifiques, ce qui donne déjà une belle première base en terme de sécurité pour nos services.
+* La facilité : Un moyen facile pour la mise en place de nos services. Mise en place de la VM, suivi de l'exécution du Docker Compose pour lancer tous les services et le tour sera joué. Plus facile, plus rapide.
 
 ## 4. Choix de l'hébergeur Cloud et justification
-Plusieurs alternatives sont possibles : 
 
-Les services d'hébergement cloud les plus connus sont AWS, Azure, Heroku.
-Chacun présente ses avantages et inconvénients. Nous mettrons en avant que Azure est fortement optimisé pour la mise en place de containers Docker. Il répond donc déjà parfaitement à notre solution de délocalisation par voie de containers sur un Cloud.
-  
-Azure est un service de Microsoft et il est noté comme le deuxième plus grand hébergeur Cloud au monde. Comme dit précédemment, il profite d'une documentation très riche et est un service qui sera très utile dans la gestion de containeurs Docker.  
-Il implémente une interface de monitoring "Azure Monitor" qui permet une gestion plus facile de notre installation et ce à n'importe quel moment. De part son expérience, Microsoft fournit également une très bonne sécurité dans ses services. Il contient aussi certaines fonctionnalités intéressantes comme l'auto-nettoyage et guérison pour les containeurs inutilisés et insalubres. Nous apprécierons également leur Azure FireWall qui nous sera bien utile pour la mise en place de nos pare-feu.  
+### Critères sur lesquels se baser : 
+
+* La sécurité
+* Support des réseaux de containers
+* L'évolution
+* Le développement durable
+* Le prix
+
+Tous ces critères sont respectés par un système par Virtual Machine. De plus, cela nous permettra dans un début de faire une belle mise en place des services à moindre coûts et nous permettre de facilement les modifier ou faire les évoluer en fonction des besoins futures. Ce qui confirme la mise en place de nos services via une architecture IaaS. Reste à savoir quel hébergeur choisir.
+
+
+### Comparaisons des hébergeurs de VM: 
+
+Pour le choix des hébergeurs, c'est évident qu'ils se font tous concurrence, et ce qui nous intéresse c'est d'avoir les services qui nous sont utiles à moindre prix.
+
+Nom | Nom VPS | CPU Virtuel | RAM | Stockage | Internet | Prix*
+--- | ------- | ----------- | --- | -------- | -------- | ----
+OVH | Value | 1vCore | 2Go | 40Go | 250 Mbits/s Illimité | 5,80€
+Azure VM | B1s | 1vCore | 1Go | 4Go | Non mentionné | 7,70€
+Hostinger | KVM 1 | 1vCore | 4Go | 50Go | Limité à 1To | 9,99€
+* Les prix sont affichés sans engagements, il n'y a donc pas d'avantage affiché si on prend un abonnement sur 1 an par exemple.
+
+### Choix pour l'entreprise
+
+Pour l'entreprise de Woodytoys, nous recommanderions de partir sur un service professionnel tel que Azure. Celui-ci offre énormément de possibilités et d'extensions en fonction des besoins. L'interface est très complète et permet aux professionnels d'aller chercher dans les détails. Un service client est d'ailleurs accessible et permet d'être aidé en cas de problème ou de services inaccessible.
+
+### Le choix pour notre projet
+
+Pour notre projet, nous partirons sur une VM Azure dû à un abonnement offert avec notre student pack git. La documentation de ce service nous donne l'avantage et nous permet de bien comprendre les différents points à suivre. 
+
+[EDIT] : Nous aurons vu cependant plus tard que l'utilisation d'Azure pour le projet n'était pas optimale. Le port 25 étant bloqué pour les comptes students et particuliers, cela ne nous permettait pas de faire fonctionner notre Mail Publique correctement. Le côté fort complet et professionnel peut vite nous déstabiliser aussi.
+La mise en place de pare-feu est une option qui peut vite grimper en prix, et en tant qu'étudiant, ce n'est pas le but..
+    
+Il implémente une interface de monitoring "Azure Monitor" qui permet une gestion plus facile de notre installation et ce à n'importe quel moment. De part son expérience, Microsoft fournit également une très bonne sécurité dans ses services. Nous apprécierons également leur Azure FireWall qui nous sera bien utile pour la mise en place de nos pare-feu.  
   
 Point également important mentionné dans le CdC, Azure est excellent et donne une haute importante dans le développement durable et énergies vertes. Pour exemple, Azure certifie le "Zéro déchet" d'ici 2030 et 100% d'énergies renouvelables d'ici 2025. Autre point sympa, leur "Aquapositif" qui certifie qu'ils reconstituerons plus d'eau qu'ils n'en consommerons d'ici 2030.
 
