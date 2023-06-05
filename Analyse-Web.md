@@ -36,7 +36,7 @@ Ce critère est primordial. Car un service qui ne tournerait pas sur un système
 
 ### Support de PHP
 
-Ce critère est très important puisque dans notre entreprise, les sites dynamiques doivent être écrits en PHP. Il est donc évident qu'une solution qui ne rendrait la mise en place plus difficile d'apache serait un énorme désavantage.
+Ce critère est très important puisque dans notre entreprise, les sites dynamiques doivent être écrits en PHP. Il est donc évident qu'une solution qui rendrait la mise en place plus difficile d'apache serait un énorme désavantage.
 
 
 Solution | Prix | Performance | Documentation | Système d'exploitation | PHP
